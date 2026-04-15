@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Smart Task Manager</h2>
+
+  <div class="header">
+    <h2>Smart Task Manager</h2>
+    <a href="/logout" class="logout">Logout</a>
+  </div>
+
+  <div class="stats">
+    <div class="card">Total: {{ total }}</div>
+    <div class="card">Completed: {{ completed }}</div>
+    <div class="card">Pending: {{ pending }}</div>
+  </div>
+  
+
+  <!-- Task Form -->
+  <form method="POST" action="/dashboard" class="task-form">
+    
+    <input type="text" name="title" placeholder="Enter task" required>
+
+    <select name="priority">
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <input type="date" name="deadline" required>
+
+    <button type="submit">Add Task</button>
+
+  </form>
+
+  <hr>
+  
+  <div class="filters">
+    <a href="/dashboard">All</a>
+    <a href="/dashboard?filter=completed">Completed</a>
+    <a href="/dashboard?filter=pending">Pending</a>
+    <a href="/dashboard?filter=overdue">Overdue</a>
+  </div>
+  
+  <!-- Task List -->
+  <div class="task-list">
+
+    {% for task in tasks %}
+
+      <div class="task {{ task.priority|lower }}">
+
+        <h3>{{ task.title }}</h3>
+
+        <p><b>Priority:</b> {{ task.priority }}</p>
+
+        <p><b>Status:</b> {{ task.status }}</p>
+
+        <p><b>Deadline:</b> {{ task.deadline.strftime('%Y-%m-%d') }}</p>
+
+        {% if task.is_overdue %}
+          <p class="overdue">Overdue!</p>
+        {% endif %}
+
+        <div class="actions">
+          <a href="/complete/{{task.id}}" class="complete">✔ Complete</a>
+          <a href="/delete/{{task.id}}" class="delete">❌ Delete</a>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+</body>
+</html>

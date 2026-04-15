@@ -1,0 +1,153 @@
+/* General */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    width: 60%;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Form */
+.task-form input,
+.task-form select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4facfe;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00c6ff;
+}
+
+/* Task Cards */
+.task {
+    background: #f9f9f9;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+.task:hover {
+    transform: scale(1.02);
+}
+
+/* Priority Colors */
+.high { border-left: 6px solid red; }
+.medium { border-left: 6px solid orange; }
+.low { border-left: 6px solid green; }
+
+/* Overdue */
+.overdue {
+    color: red;
+    font-weight: bold;
+}
+
+/* Actions */
+.actions {
+    margin-top: 10px;
+}
+
+.actions a {
+    margin-right: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.complete { color: green; }
+.delete { color: red; }
+
+/* Auth Pages (Login/Register) */
+.auth-container {
+    width: 350px;
+    margin: 100px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.auth-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.auth-container button {
+    width: 95%;
+}
+
+.auth-container a {
+    display: block;
+    margin-top: 10px;
+    color: #007bff;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+  }
+  
+  .card {
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    width: 30%;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logout {
+    background: red;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .filters {
+    margin: 10px 0;
+  }
+  
+  .filters a {
+    margin-right: 10px;
+    text-decoration: none;
+    font-weight: bold;
+  }
